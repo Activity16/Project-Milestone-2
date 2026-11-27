@@ -1,132 +1,48 @@
-
-const menuButton = document.querySelector("#menu-toggle");
-const menu = document.querySelector("#main-menu");
-
-// Navigation menu
-menuButton.addEventListener("click", function () {
-    const isExpanded =
-        menuButton.getAttribute("aria-expanded") === "true";
-
-    menuButton.setAttribute("aria-expanded", String(!isExpanded));
-    menu.hidden = isExpanded;
-});
-
-// Close menu after selecting a link
-document.querySelectorAll("#main-menu a").forEach(function (link) {
-    link.addEventListener("click", function () {
-        menu.hidden = true;
-        menuButton.setAttribute("aria-expanded", "false");
-    });
-});
-
-// Form validation
-const form = document.querySelector("#contact-form");
-const nameInput = document.querySelector("#name");
-const emailInput = document.querySelector("#email");
-const messageInput = document.querySelector("#message");
-const formStatus = document.querySelector("#form-status");
-
-function showError(input, errorId, message) {
-    document.querySelector(errorId).textContent = message;
-    input.setAttribute("aria-invalid", "true");
+const menuButton=document.querySelector("#menu-toggle");
+const menu=document.querySelector("#main-menu");
+if(menuButton&&menu){
+ menuButton.addEventListener("click",()=>{
+  const expanded=menuButton.getAttribute("aria-expanded")==="true";
+  menuButton.setAttribute("aria-expanded",String(!expanded));menu.hidden=expanded;
+ });
+ menu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  menu.hidden=true;menuButton.setAttribute("aria-expanded","false");
+ }));
 }
-
-function clearError(input, errorId) {
-    document.querySelector(errorId).textContent = "";
-    input.setAttribute("aria-invalid", "false");
+const form=document.querySelector("#contact-form");
+if(form){
+ const fields=[
+  {input:document.querySelector("#name"),error:document.querySelector("#name-error"),label:"Name"},
+  {input:document.querySelector("#email"),error:document.querySelector("#email-error"),label:"Email address"},
+  {input:document.querySelector("#message"),error:document.querySelector("#message-error"),label:"Message"}
+ ];
+ const status=document.querySelector("#form-status");
+ function validate(field){
+  let message="";
+  if(!field.input.value.trim())message=field.label+" is required.";
+  else if(field.input.type==="email"&&!field.input.validity.valid)message="Enter a valid email address.";
+  field.error.textContent=message;
+  field.input.setAttribute("aria-invalid",String(Boolean(message)));
+  return !message;
+ }
+ fields.forEach(field=>field.input.addEventListener("input",()=>validate(field)));
+ form.addEventListener("submit",event=>{
+  event.preventDefault();if(status)status.textContent="";
+  const valid=fields.map(validate);const firstInvalid=valid.indexOf(false);
+  if(firstInvalid!==-1){fields[firstInvalid].input.focus();if(status)status.textContent="Please correct the highlighted fields.";return;}
+  if(status)status.textContent="Thank you. The form passed validation; this demo does not send your message.";
+  form.reset();fields.forEach(field=>{field.error.textContent="";field.input.setAttribute("aria-invalid","false");});
+ });
 }
-
-function validateField(input, errorId, fieldName) {
-    if (input.value.trim() === "") {
-        showError(input, errorId, fieldName + " is required.");
-        return false;
-    }
-
-    if (input.type === "email" && !input.validity.valid) {
-        showError(input, errorId, "Enter a valid email address.");
-        return false;
-    }
-
-    clearError(input, errorId);
-    return true;
+const factButton=document.querySelector("#fact-button");
+const factText=document.querySelector("#fact-text");
+if(factButton&&factText){
+ factButton.addEventListener("click",async()=>{
+  factText.textContent="Loading a random fact...";
+  try{
+   const response=await fetch("https://uselessfacts.jsph.pl/api/v2/facts/random");
+   if(!response.ok)throw new Error("Fact request failed");
+   const data=await response.json();factText.textContent=data.text;
+  }catch(error){factText.textContent="Sorry, a fact could not be loaded. Please try again.";}
+ });
 }
-
-// Clear errors when fields are corrected
-nameInput.addEventListener("input", function () {
-    validateField(nameInput, "#name-error", "Name");
-});
-
-emailInput.addEventListener("input", function () {
-    validateField(emailInput, "#email-error", "Email");
-});
-
-messageInput.addEventListener("input", function () {
-    validateField(messageInput, "#message-error", "Message");
-});
-
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    formStatus.textContent = "";
-
-    const nameValid = validateField(
-        nameInput, "#name-error", "Name"
-    );
-
-    const emailValid = validateField(
-        emailInput, "#email-error", "Email"
-    );
-
-    const messageValid = validateField(
-        messageInput, "#message-error", "Message"
-    );
-
-    if (!nameValid) {
-        nameInput.focus();
-        return;
-    }
-
-    if (!emailValid) {
-        emailInput.focus();
-        return;
-    }
-
-    if (!messageValid) {
-        messageInput.focus();
-        return;
-    }
-
-    formStatus.textContent =
-        "Thank you! Your form passed validation.";
-
-    form.reset();
-
-    clearError(nameInput, "#name-error");
-    clearError(emailInput, "#email-error");
-    clearError(messageInput, "#message-error");
-});
-
-// Bonus: Random fact API
-const factButton = document.querySelector("#fact-button");
-const factText = document.querySelector("#fact-text");
-
-factButton.addEventListener("click", async function () {
-    factText.textContent = "Loading a random fact...";
-
-    try {
-        const response = await fetch(
-            "https://uselessfacts.jsph.pl/api/v2/facts/random"
-        );
-
-        if (!response.ok) {
-            throw new Error("Unable to fetch fact.");
-        }
-
-        const data = await response.json();
-        factText.textContent = data.text;
-
-    } catch (error) {
-        factText.textContent =
-            "Sorry, a fact could not be loaded. Please try again.";
-    }
-});
