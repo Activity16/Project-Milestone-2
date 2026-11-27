@@ -1,0 +1,370 @@
+
+/* =========================
+   COLOR PALETTE
+   ========================= */
+
+:root {
+    --navy: #14213d;
+    --teal: #00a6a6;
+    --teal-dark: #007f80;
+    --white: #ffffff;
+    --light-gray: #f4f7fa;
+    --medium-gray: #dce3ea;
+    --text-color: #263238;
+    --error-color: #b42318;
+
+    /* 8px spacing system */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+}
+
+
+/* =========================
+   GENERAL STYLES
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Poppins", sans-serif;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: var(--space-2);
+}
+
+h2 {
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: var(--space-3);
+}
+
+h3 {
+    font-size: 20px;
+    color: var(--teal-dark);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: var(--space-2);
+}
+
+a {
+    color: var(--teal-dark);
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.site-header {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: var(--space-6) var(--space-2);
+}
+
+.site-header h1 {
+    color: var(--white);
+}
+
+.site-header p {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   NAVIGATION
+   ========================= */
+
+.main-nav {
+    background-color: var(--teal);
+    padding: var(--space-2);
+}
+
+.main-nav button {
+    display: block;
+    margin: 0 auto;
+    background-color: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: var(--space-1) var(--space-3);
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.main-nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+#main-menu[hidden] {
+    display: none;
+}
+
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-2);
+}
+
+.content-section {
+    background-color: var(--white);
+    margin: var(--space-3) 0;
+    padding: var(--space-3);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(20, 33, 61, 0.08);
+}
+
+.feature-image {
+    margin: var(--space-3) 0 0;
+}
+
+.feature-image img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.feature-image figcaption {
+    text-align: center;
+    font-size: 14px;
+    margin-top: var(--space-1);
+}
+
+
+/* =========================
+   GRID LAYOUT
+   ========================= */
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+}
+
+.benefit-card {
+    background-color: var(--light-gray);
+    padding: var(--space-3);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+}
+
+.benefit-card h3 {
+    margin-top: 0;
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.button {
+    background-color: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: var(--space-1) var(--space-3);
+    font-weight: 700;
+}
+
+.button:hover {
+    background-color: var(--teal-dark);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   RANDOM FACT
+   ========================= */
+
+.fact-section {
+    background-color: #e4f7f7;
+}
+
+
+/* =========================
+   CONTACT FORM
+   ========================= */
+
+.contact-form {
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: var(--space-3);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: var(--space-1);
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: var(--space-1);
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    background-color: var(--white);
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+    border: 2px solid var(--error-color);
+}
+
+.error {
+    color: var(--error-color);
+    font-size: 14px;
+    margin-top: var(--space-1);
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.site-footer {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: var(--space-3);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* =========================
+   TABLET: 768px AND UP
+   ========================= */
+
+@media (min-width: 768px) {
+
+    .main-nav ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--space-4);
+    }
+
+    .container {
+        padding: var(--space-3);
+    }
+
+    .content-section {
+        padding: var(--space-4);
+        margin: var(--space-4) 0;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-3);
+    }
+
+    .site-header {
+        padding: var(--space-6);
+    }
+}
+
+
+/* =========================
+   DESKTOP: 1200px AND UP
+   ========================= */
+
+@media (min-width: 1200px) {
+
+    .container {
+        padding: var(--space-4);
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+    }
+
+    .site-header h1 {
+        font-size: 48px;
+    }
+
+    .content-section {
+        padding: var(--space-5);
+    }
+}
