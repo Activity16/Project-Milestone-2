@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact the Learning About AI project with a question or comment.">
+  <title>Contact | Learning About AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="header-inner">
+    <h1>Contact</h1>
+    <p>Share a question or comment about artificial intelligence.</p>
+  </div></header>
+  <nav class="main-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="container">
+    <section class="content-section">
+      <h2>Contact Me</h2>
+      <p>All fields are required. This form demonstrates accessible client-side validation; it does not send or store your information.</p>
+      <form id="contact-form" class="contact-form" novalidate>
+        <fieldset>
+          <legend>Your message</legend>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p id="name-error" class="error" aria-live="polite"></p>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p id="email-error" class="error" aria-live="polite"></p>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <p id="message-error" class="error" aria-live="polite"></p>
+          </div>
+        </fieldset>
+        <button type="submit" class="button">Check and Submit</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© 2026 Learning About AI</p></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
